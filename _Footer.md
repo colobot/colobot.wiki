@@ -1,0 +1,1 @@
+http://colobot.info || [Colobot: Gold Edition](http://colobot.info/colobot-gold-edition/) project || [TerranovaTeam](http://colobot.info/terranovateam/)
