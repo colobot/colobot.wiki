@@ -45,7 +45,7 @@ There is, however, a much easier way. TerranovaTeam prepared packages with all t
 
 # Tips and common problems
 
-## Long compilations times
+## Long compilation times
 
 Set all `convert*` projects to not be built for better future compilation times (you only need to convert them once, but Visual Studio would convert them every time which takes some time).
 
