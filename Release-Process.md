@@ -10,9 +10,9 @@
 1. Test all the builds (here will be link to public Trello board with test cases).
 1. Fix unacceptable found bugs and repeat above steps if necessary.
 1. Tag the head commit on `master` with next version and replace other places with the version. Create release on GitHub. The following script should do all this work assuming you're in `colobot` repository and have `data` submodule. 
-```
-python3 tools/release.py
-```
+	```
+	python3 tools/release.py
+	```
 1. Upload packages on `colobot.info`.
 1. Prepare Polish and English change log based on commit history.
 1. Release news on the main website, Facebook, Twitter and Reddit.
