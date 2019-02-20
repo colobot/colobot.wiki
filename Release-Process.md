@@ -23,6 +23,8 @@ Suggestion: we could use [Open Build Service](https://openbuildservice.org/) to 
 
 ## Building AppImage
 
+**Note:** Preferably use some LTS version of Ubuntu to ensure that AppImage works on as most systems as possible (the older the better).
+
 1. Build with flags
 	```
 	-DCMAKE_BUILD_TYPE=Release -DPORTABLE=1 -DPORTABLE_SAVES=1 -DOFFICIAL_COLOBOT_BUILD=1
