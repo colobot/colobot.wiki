@@ -24,15 +24,15 @@ Suggestion: we could use [Open Build Service](https://openbuildservice.org/) to 
 ## Building AppImage
 
 1. Build with flags
-```
--DCMAKE_BUILD_TYPE=Release -DPORTABLE=1 -DPORTABLE_SAVES=1 -DOFFICIAL_COLOBOT_BUILD=1
-```
+	```
+	-DCMAKE_BUILD_TYPE=Release -DPORTABLE=1 -DPORTABLE_SAVES=1 -DOFFICIAL_COLOBOT_BUILD=1
+	```
 1. Run the following from the `build` directory:
-```
-wget https://github.com/linuxdeploy/linuxdeploy/releases/download/continuous/linuxdeploy-x86_64.AppImage
-chmod +x linuxdeploy-x86_64.AppImage
-./linuxdeploy-x86_64.AppImage -e colobot --output appimage --appdir colobot.AppDir -d desktop/colobot.desktop -i ../desktop/colobot.svg
-```
+	```
+	wget https://github.com/linuxdeploy/linuxdeploy/releases/download/continuous/linuxdeploy-x86_64.AppImage
+	chmod +x linuxdeploy-x86_64.AppImage
+	./linuxdeploy-x86_64.AppImage -e colobot --output appimage --appdir colobot.AppDir -d desktop/colobot.desktop -i ../desktop/colobot.svg
+	```
 1. Put the AppImage to one folder with generated `data` and zip it.
 
 ## Building on Windows
