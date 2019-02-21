@@ -107,4 +107,25 @@ index 234c201a..daf9c50c 100644
  add_subdirectory(src)
 ```
 
-## Building Windows Installator
+Make sure MSYS2 packages are up-to-date
+
+Repeat the build process with both mingw32 and mingw64
+
+Copy the required DLLs from MSYS2 (TODO: find that magical one-liner and put it here)
+
+Make sure to use `make install` so that all files are copied properly (especially shaders which are part of the data dir stored inside the code repo)
+
+Package the game along with the data and lang folders into *colobot-gold-X.Y.Z-alpha-win32/64.zip*, test and upload to https://colobot.info/files/releases/X.Y.Z-alpha/
+
+## Building Windows Installer
+
+Setup a directory structure like this:
+![directory structure](https://user-images.githubusercontent.com/1517255/53190112-3139fc00-3609-11e9-924c-e125c268cbac.png)
+* 32/ - contains the .exe and .dlls for the 32-bit version of the game
+* 64/ - contains the .exe and .dlls for the 64-bit version of the game
+* common/data/ contains the Colobot data directory
+* common/lang/ contains the Colobot lang directory
+* icon.ico is the file from https://github.com/colobot/colobot-misc/blob/master/icons/install.ico
+* installer.nsi is the installer script from https://pastebin.com/6YVP7vHb, with the version number changed for the current one (TODO: this script should be placed somewhere in the repo, preferrably with a script that does all of this automatically)
+
+After that, install NSIS, right-click the installer.nsi file and select "Compile NSIS script". Rename the output file to *colobot-gold-X.Y.Z-alpha-win-installer.exe*, test it, then upload to https://colobot.info/files/releases/X.Y.Z-alpha/
