@@ -8,7 +8,7 @@
 	python3 tools/release.py
 	```
 1. Build manually release packages:
-    1. for Windows (x86_64 normal with installator and portable)
+    1. for Windows (x86/x86_64, installer/portable)
     1. for Linux (x86_64 AppImage portable)
     1. we don't have OS X owner
 1. Test all the builds (here will be link to public Trello board with test cases).
@@ -38,6 +38,8 @@ Suggestion: we could use [Open Build Service](https://openbuildservice.org/) to 
 1. Put the AppImage to one folder with generated `data` and zip it.
 
 ## Building on Windows
+
+**IMPORTANT.** physfs must be patched with the following commit https://hg.icculus.org/icculus/physfs/rev/ece6769c0676 until a new version is released. See [#1210](https://github.com/colobot/colobot/issues/1210)
 
 WIP
 
