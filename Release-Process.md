@@ -1,18 +1,18 @@
 # Step by step
 
-1. Merge or cherry pick all changes for release to `master` branch. **Note:** update `colobot-data` submodule too.
-1. Run Jenkins build on `master` (should be automatic) and ensure that all builds are green.
+1. Merge or cherry pick all changes for release to `dev` branch. **Note:** update `colobot-data` submodule too.
+1. Run Jenkins build on `dev` (should be automatic) and ensure that all builds are green.
 1. Run release-specific tests on the debug builds and fix any found critical last-minute bugs.
+1. Tag the head commit on `master` with next version and replace other places with the version. Create release on GitHub. The following script should do all this work assuming you're in `colobot` repository and have `data` submodule. 
+	```
+	python3 tools/release.py
+	```
 1. Build manually release packages:
     1. for Windows (x86_64 normal with installator and portable)
     1. for Linux (x86_64 AppImage portable)
     1. we don't have OS X owner
 1. Test all the builds (here will be link to public Trello board with test cases).
 1. Fix unacceptable found bugs and repeat above steps if necessary.
-1. Tag the head commit on `master` with next version and replace other places with the version. Create release on GitHub. The following script should do all this work assuming you're in `colobot` repository and have `data` submodule. 
-	```
-	python3 tools/release.py
-	```
 1. Upload packages on `colobot.info`.
 1. Prepare Polish and English change log based on commit history.
 1. Release news on the main website, Facebook, Twitter and Reddit.
