@@ -11,7 +11,7 @@
     1. for Windows (x86/x86_64, installer/portable)
     1. for Linux (x86_64 AppImage portable)
     1. we don't have OS X owner
-1. Test all the builds (here will be link to public Trello board with test cases).
+1. Test all the builds (https://trello.com/b/Rem6EIdP/release-tests).
 1. Fix unacceptable found bugs and repeat above steps if necessary.
 1. Upload packages on `colobot.info`.
 1. Prepare Polish and English change log based on commit history.
