@@ -21,6 +21,22 @@
 Package maintainers for Linux distributions should update the packages in various distributions.
 Suggestion: we could use [Open Build Service](https://openbuildservice.org/) to support more distributions and to provide updates quicker to the Linux players.
 
+## General build guide
+
+Edit `CMakeLists.txt` (uncomment and commment appropriate lines):
+```
+# Used on official releases
+set(COLOBOT_VERSION_RELEASE_CODENAME "-alpha")
+# Used on unreleased, development builds
+#set(COLOBOT_VERSION_UNRELEASED "+alpha")
+```
+
+Use flags
+
+`-DCMAKE_BUILD_TYPE=Release -DOFFICIAL_COLOBOT_BUILD=1`
+
+In case of portable builds `-DPORTABLE=1 -DPORTABLE_SAVES=1`.
+
 ## Building AppImage
 
 **Note:** Preferably use some LTS version of Ubuntu to ensure that AppImage works on as most systems as possible (the older the better).
