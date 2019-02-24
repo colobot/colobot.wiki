@@ -68,6 +68,12 @@ We need to update this process:
 * `data` and `lang` folders should be embedded inside AppImage
 * `PORTABLE_SAVES=0`
 
+New process [WIP]:
+```
+cmake -DCMAKE_INSTALL_PREFIX=./AppDir/usr -DCMAKE_BUILD_TYPE=Release -DOFFICIAL_COLOBOT_BUILD=1 -DDESKTOP=1 ..
+linuxdeploy-x86_64.AppImage -e AppDir/usr/games/colobot --appdir AppDir --output appimage
+```
+
 ## Building on Windows
 
 **IMPORTANT.** physfs must be patched with the following commit https://hg.icculus.org/icculus/physfs/rev/ece6769c0676 until a new version is released. See [#1210](https://github.com/colobot/colobot/issues/1210) unless new version (`>3.0.1`) is released. You can either download the whole repository at this revision or download the raw version of diff and patch the `3.0.1` sources. Add `-DPHYSFS_LIBRARY=<PATH_TO_libphysfs.dll.a> -DPHYSFS_INCLUDE_PATH=<PATH_TO_PHYSFS_src>` arguments to CMake.
