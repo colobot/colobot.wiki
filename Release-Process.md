@@ -35,6 +35,7 @@
 1. Prepare Polish and English change log based on commit history. Avoid technical language as the change log is for the players, split it into categories and sort by importance. Mention all contributors, IDs of issues and pull requests on GitHub if changes were made outside TerranovaTeam.
 1. Prepare changes on download page. You need to at least update the version number in two places in the `functions.php` file. You can open the editor in the Wordpress panel using `Appearance -> Editor` and selecting `Theme functions` file in the editor. Don't update it until right before the news release.
 1. Release news on the main website, Facebook, Twitter and Reddit.
+1. Publish drafts on GitHub. Remember to provide link to release notes in the description.
 1. Party and hope there are no issues.
 
 Package maintainers for Linux distributions should update the packages in various distributions.
