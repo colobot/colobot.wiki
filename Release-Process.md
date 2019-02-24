@@ -2,19 +2,38 @@
 
 1. Merge or cherry pick all changes for release to `dev` branch. **Note:** update `colobot-data` submodule too.
 1. Run Jenkins build on `dev` (should be automatic) and ensure that all builds are green.
-1. Run release-specific tests on the debug builds and fix any found critical last-minute bugs.
-1. Tag the head commit on `master` with next version and replace other places with the version. Create release on GitHub. The following script should do all this work assuming you're in `colobot` repository and have `data` submodule. 
+1. Run release-specific tests on the debug builds and fix any found critical last-minute bugs (list `VERSION Pre-Release Tests` https://trello.com/b/Rem6EIdP/release-tests).
+1. Tag the head commit on `master` with next version and replace other places with the version. Create release **DRAFTS** on GitHub. The following script should do all this work assuming you're in `colobot` repository on `dev` branch and have `data` submodule also on `dev` branch.
 	```
 	python3 tools/release.py
 	```
+	Notes:
+	* Make sure to have the GitHub client installed and configured correctly (`hub --version`).
+	* Make sure your repository is on branch `dev` and that `data` is also on `dev`.
+	* You must update the origin url in `data` submodule to have permission to push.
+		```
+		git remote set-url origin SSH_OR_HTTPS_URL
+		```
+	* Make sure your repository is clean, e.g. there are no uncommitted changes. There may be local commits, they will be pushed during the process.
+	* It is wise to make a backup of the repository in case something goes wrong unless you want to clone the whole repository again.
+	* You can provide version override argument to the script in the form MAJOR.MINOR.REVISION. If not provided, the script will bump the REVISION automatically.
+	* When the script asks you if it should push, verify that everything's okay. It will be hard to revert the broken changes once you push it, so don't do that unless you're absolutely 100% sure that everything's okay.
+	* In case something _does_ go wrong before the pushing step, you can start clean and use `python3 -m pdb tools/release.py` to debug what went wrong.
+	* During pushing step there can still be something that can go wrong:
+		* No permission to push. Make sure you have the permissions to push to `master` and `dev` branches. Make sure the origin URL in `data` is correct (see note above). Make sure you have correct SSH key if you're using it. In case some changes were already pushed, you'll have to push the rest manually.  Do not run the script again. If you really have to, then use `--force`.
+		* Cannot create draft release on GitHub. You probably forgot to set up your GitHub client so you'll have to create the drafts manually.
 1. Build manually release packages:
     1. for Windows (x86/x86_64, installer/portable)
     1. for Linux (x86_64 AppImage portable)
-    1. we don't have OS X owner
-1. Test all the builds (https://trello.com/b/Rem6EIdP/release-tests).
+    1. we don't have OS X owner so we can't prepare an OS X release
+    
+    See below sections for details.
+1. Upload packages to `colobot.info/files/releases` with correct format and filenames.
+1. Create music archives in `colobot.info/files/music` for FLAC and OGG files. If music hasn't changed then just create symbolic links. The organization of the music files should be clear from the directory structure.
+1. Test all the builds (list `VERSION Release Tests` https://trello.com/b/Rem6EIdP/release-tests).
 1. Fix unacceptable found bugs and repeat above steps if necessary.
-1. Upload packages on `colobot.info`.
-1. Prepare Polish and English change log based on commit history.
+1. Prepare Polish and English change log based on commit history. Avoid technical language as the change log is for the players, split it into categories and sort by importance. Mention all contributors, IDs of issues and pull requests on GitHub if changes were made outside TerranovaTeam.
+1. Prepare changes on download page. You need to at least update the version number in two places in the `functions.php` file. You can open the editor in the Wordpress panel using `Appearance -> Editor` and selecting `Theme functions` file in the editor. Don't update it until right before the news release.
 1. Release news on the main website, Facebook, Twitter and Reddit.
 1. Party and hope there are no issues.
 
@@ -23,19 +42,10 @@ Suggestion: we could use [Open Build Service](https://openbuildservice.org/) to 
 
 ## General build guide
 
-Edit `CMakeLists.txt` (uncomment and commment appropriate lines):
-```
-# Used on official releases
-set(COLOBOT_VERSION_RELEASE_CODENAME "-alpha")
-# Used on unreleased, development builds
-#set(COLOBOT_VERSION_UNRELEASED "+alpha")
-```
-
-Use flags
-
-`-DCMAKE_BUILD_TYPE=Release -DOFFICIAL_COLOBOT_BUILD=1`
-
-In case of portable builds `-DPORTABLE=1 -DPORTABLE_SAVES=1`.
+* Build the `master` branch. Once built, make sure the version number in the main menu is `MAJOR.MINOR.REVISION-alpha`.
+* For major releases it is recommended to update the splash screens.
+* Use at least flags `-DCMAKE_BUILD_TYPE=Release -DOFFICIAL_COLOBOT_BUILD=1`.
+* Always delete cache before release build and start from scratch in order to ensure that every CMake variable is set correctly.
 
 ## Building AppImage
 
@@ -43,7 +53,7 @@ In case of portable builds `-DPORTABLE=1 -DPORTABLE_SAVES=1`.
 
 1. Build with flags
 	```
-	-DCMAKE_BUILD_TYPE=Release -DPORTABLE=1 -DPORTABLE_SAVES=1 -DOFFICIAL_COLOBOT_BUILD=1
+	-DCMAKE_BUILD_TYPE=Release -DOFFICIAL_COLOBOT_BUILD=1 -DPORTABLE=1
 	```
 1. Run the following from the `build` directory:
 	```
@@ -53,97 +63,43 @@ In case of portable builds `-DPORTABLE=1 -DPORTABLE_SAVES=1`.
 	```
 1. Put the AppImage to one folder with generated `data` and zip it.
 
+We need to update this process:
+* `data` and `lang` folders should be embedded inside AppImage
+* `PORTABLE_SAVES=0`
+
 ## Building on Windows
 
-**IMPORTANT.** physfs must be patched with the following commit https://hg.icculus.org/icculus/physfs/rev/ece6769c0676 until a new version is released. See [#1210](https://github.com/colobot/colobot/issues/1210)
+**IMPORTANT.** physfs must be patched with the following commit https://hg.icculus.org/icculus/physfs/rev/ece6769c0676 until a new version is released. See [#1210](https://github.com/colobot/colobot/issues/1210) unless new version (`>3.0.1`) is released. You can either download the whole repository at this revision or download the raw version of diff and patch the `3.0.1` sources. Add `-DPHYSFS_LIBRARY=<PATH_TO_libphysfs.dll.a> -DPHYSFS_INCLUDE_PATH=<PATH_TO_PHYSFS_src>` arguments to CMake.
 
-WIP
-
-Use the following patch
-
-```
-diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 234c201a..daf9c50c 100644
---- a/CMakeLists.txt
-+++ b/CMakeLists.txt
-@@ -350,34 +350,34 @@ endif()
- ##
- 
- # Installation paths defined before compiling sources
--if(PLATFORM_WINDOWS)
--    if(MXE)
-+#if(PLATFORM_WINDOWS)
-+#    if(MXE)
-         # We need to use STRING because PATH doesn't accept relative paths
-         set(COLOBOT_INSTALL_BIN_DIR ./ CACHE STRING "Colobot binary directory")
-         set(COLOBOT_INSTALL_LIB_DIR ./ CACHE STRING "Colobot libraries directory")
-         set(COLOBOT_INSTALL_DATA_DIR ./data CACHE STRING "Colobot shared data directory")
-         set(COLOBOT_INSTALL_I18N_DIR ./lang CACHE STRING "Colobot translations directory")
-         set(COLOBOT_INSTALL_DOC_DIR ./doc CACHE STRING "Colobot documentation directory")
--    else()
--        set(COLOBOT_INSTALL_BIN_DIR ${CMAKE_INSTALL_PREFIX}/ CACHE PATH "Colobot binary directory")
--        set(COLOBOT_INSTALL_LIB_DIR ${CMAKE_INSTALL_PREFIX}/ CACHE PATH "Colobot libraries directory")
--        set(COLOBOT_INSTALL_DATA_DIR ${CMAKE_INSTALL_PREFIX}/data CACHE PATH "Colobot shared data directory")
--        set(COLOBOT_INSTALL_I18N_DIR ${CMAKE_INSTALL_PREFIX}/lang CACHE PATH "Colobot translations directory")
--        set(COLOBOT_INSTALL_DOC_DIR ${CMAKE_INSTALL_PREFIX}/doc CACHE PATH "Colobot documentation directory")
--    endif()
--elseif(PLATFORM_MACOSX)
--    set(COLOBOT_INSTALL_BIN_DIR ../MacOS CACHE STRING "Colobot binary directory")
--    set(COLOBOT_INSTALL_LIB_DIR ../MacOS CACHE STRING "Colobot libraries directory")
--    set(COLOBOT_INSTALL_DATA_DIR . CACHE STRING "Colobot shared data directory")
--    set(COLOBOT_INSTALL_I18N_DIR i18n CACHE SRING "Colobot translations directory")
--    set(COLOBOT_INSTALL_DOC_DIR doc CACHE STRING "Colobot documentation directory")
--else()
--    set(COLOBOT_INSTALL_BIN_DIR ${CMAKE_INSTALL_PREFIX}/games CACHE PATH "Colobot binary directory")
--    set(COLOBOT_INSTALL_LIB_DIR ${CMAKE_INSTALL_PREFIX}/lib/colobot CACHE PATH "Colobot libraries directory")
--    set(COLOBOT_INSTALL_DATA_DIR ${CMAKE_INSTALL_PREFIX}/share/games/colobot CACHE PATH "Colobot shared data directory")
--    set(COLOBOT_INSTALL_I18N_DIR ${CMAKE_INSTALL_PREFIX}/share/locale CACHE PATH "Colobot translations directory")
--    set(COLOBOT_INSTALL_DOC_DIR ${CMAKE_INSTALL_PREFIX}/share/doc/colobot CACHE PATH "Colobot documentation directory")
--endif()
-+#    else()
-+#        set(COLOBOT_INSTALL_BIN_DIR ${CMAKE_INSTALL_PREFIX}/ CACHE PATH "Colobot binary directory")
-+#        set(COLOBOT_INSTALL_LIB_DIR ${CMAKE_INSTALL_PREFIX}/ CACHE PATH "Colobot libraries directory")
-+#        set(COLOBOT_INSTALL_DATA_DIR ${CMAKE_INSTALL_PREFIX}/data CACHE PATH "Colobot shared data directory")
-+#        set(COLOBOT_INSTALL_I18N_DIR ${CMAKE_INSTALL_PREFIX}/lang CACHE PATH "Colobot translations directory")
-+#        set(COLOBOT_INSTALL_DOC_DIR ${CMAKE_INSTALL_PREFIX}/doc CACHE PATH "Colobot documentation directory")
-+#    endif()
-+#elseif(PLATFORM_MACOSX)
-+#    set(COLOBOT_INSTALL_BIN_DIR ../MacOS CACHE STRING "Colobot binary directory")
-+#    set(COLOBOT_INSTALL_LIB_DIR ../MacOS CACHE STRING "Colobot libraries directory")
-+#    set(COLOBOT_INSTALL_DATA_DIR . CACHE STRING "Colobot shared data directory")
-+#    set(COLOBOT_INSTALL_I18N_DIR i18n CACHE SRING "Colobot translations directory")
-+#    set(COLOBOT_INSTALL_DOC_DIR doc CACHE STRING "Colobot documentation directory")
-+#else()
-+#    set(COLOBOT_INSTALL_BIN_DIR ${CMAKE_INSTALL_PREFIX}/games CACHE PATH "Colobot binary directory")
-+#    set(COLOBOT_INSTALL_LIB_DIR ${CMAKE_INSTALL_PREFIX}/lib/colobot CACHE PATH "Colobot libraries directory")
-+#    set(COLOBOT_INSTALL_DATA_DIR ${CMAKE_INSTALL_PREFIX}/share/games/colobot CACHE PATH "Colobot shared data directory")
-+#    set(COLOBOT_INSTALL_I18N_DIR ${CMAKE_INSTALL_PREFIX}/share/locale CACHE PATH "Colobot translations directory")
-+#    set(COLOBOT_INSTALL_DOC_DIR ${CMAKE_INSTALL_PREFIX}/share/doc/colobot CACHE PATH "Colobot documentation directory")
-+#endif()
- 
- # Subdirectory with sources
- add_subdirectory(src)
-```
-
-Make sure MSYS2 packages are up-to-date
-
-Repeat the build process with both mingw32 and mingw64
-
-Copy the required DLLs from MSYS2 (TODO: find that magical one-liner and put it here)
-
-Make sure to use `make install` so that all files are copied properly (especially shaders which are part of the data dir stored inside the code repo)
-
-Package the game along with the data and lang folders into *colobot-gold-X.Y.Z-alpha-win32/64.zip*, test and upload to https://colobot.info/files/releases/X.Y.Z-alpha/
+1. Build with flags
+	```
+	-DCMAKE_BUILD_TYPE=Release -DOFFICIAL_COLOBOT_BUILD=1 -DPORTABLE=1
+	```
+	In case of portable builds add `-DPORTABLE_SAVES=1`. Use `1` not `ON` or anything like that or it won't work.
+	
+	@MrSimbax: I recommend adding `-DCMAKE_INSTALL_PREFIX=./install` so all the files for distribution are in one folder. 
+1. Make sure MSYS2 packages are up-to-date
+	```
+	pacman -Syuu
+	```
+1. Use `make install -j<NUMBER_OF_CORES>` not only `make`.
+1. Repeat the build process with both mingw32 and mingw64 in separate build directories.
+1. Copy the required DLLs from MSYS2. Refer to `INSTALL-MSYS2.md` for a one line script that can do that.
+	
+	@MrSimbax: I had problems with the one liner to not find my patched `libphysfs.dll`. Copy it to the directory manually and then run the one-liner **again** as the `libphysfs.dll` has its own dependencies. Or just copy it manually even before running the one-liner for the first time.
+1. Remove `libCBot.dll.a`.
+1. Zip the files, test and upload them to https://colobot.info/files/releases
 
 ## Building Windows Installer
 
-Setup a directory structure like this:
-![directory structure](https://user-images.githubusercontent.com/1517255/53190112-3139fc00-3609-11e9-924c-e125c268cbac.png)
-* 32/ - contains the .exe and .dlls for the 32-bit version of the game
-* 64/ - contains the .exe and .dlls for the 64-bit version of the game
-* common/data/ contains the Colobot data directory
-* common/lang/ contains the Colobot lang directory
-* icon.ico is the file from https://github.com/colobot/colobot-misc/blob/master/icons/install.ico
-* installer.nsi is the installer script from https://pastebin.com/6YVP7vHb, with the version number changed for the current one (TODO: this script should be placed somewhere in the repo, preferrably with a script that does all of this automatically)
-
-After that, install NSIS, right-click the installer.nsi file and select "Compile NSIS script". Rename the output file to *colobot-gold-X.Y.Z-alpha-win-installer.exe*, test it, then upload to https://colobot.info/files/releases/X.Y.Z-alpha/
+1. Basically do the same process as described above but without the `-DPORTABLE_SAVES=1` flag.
+1. Setup a directory structure like this:
+	![directory structure](https://user-images.githubusercontent.com/1517255/53190112-3139fc00-3609-11e9-924c-e125c268cbac.png)
+	* `32/` - contains the .exe and .dlls for the 32-bit version of the game
+	* `64/` - contains the .exe and .dlls for the 64-bit version of the game
+	* `common/data/` contains the Colobot data directory
+	* `common/lang/` contains the Colobot lang directory
+	* `icon.ico` is the file from https://github.com/colobot/colobot-misc/blob/master/icons/install.ico
+	* `installer.nsi` is the installer script from https://pastebin.com/6YVP7vHb, with the version number changed for the current one (TODO: this script should be placed somewhere in the repo, preferrably with a script that does all of this automatically)
+1. After that, install NSIS, right-click the `installer.nsi` file and select "Compile NSIS script".
+1. Test the installer file and upload it to https://colobot.info/files/releases
