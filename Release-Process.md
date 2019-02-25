@@ -50,7 +50,7 @@ Suggestion: we could use [Open Build Service](https://openbuildservice.org/) to 
 
 ## Building AppImage
 
-1. Use latest still supported Ubuntu LTS. Since it's not likely you have it, you'll probably use a virtual machine and the next steps assume that it is the case. Prepare bidirectional clipboard (for convenience) and a shared folder or other way to copy file from guest to host.
+1. Use **oldest** still supported Ubuntu LTS. Since it's not likely you have it, you'll probably use a virtual machine and the next steps assume that it is the case. Prepare bidirectional clipboard (for convenience) and a shared folder or other way to copy file from guest to host.
 1. Update your installation.
 	```
 	sudo apt-get update
