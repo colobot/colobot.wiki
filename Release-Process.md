@@ -72,14 +72,14 @@ Suggestion: we could use [Open Build Service](https://openbuildservice.org/) to 
 	```
 	mkdir build
 	cd build
-	cmake -DCMAKE_INSTALL_PREFIX=./AppDir/usr -DCMAKE_BUILD_TYPE=Release -DOFFICIAL_COLOBOT_BUILD=1 -DDESKTOP=1 -DUSE_RELATIVE_PATHS=1 ..
+	cmake -DCMAKE_INSTALL_PREFIX=./AppDir/usr -DCMAKE_BUILD_TYPE=Release -DOFFICIAL_COLOBOT_BUILD=1 -DDESKTOP=1 ..
 	make install -j8
 	```
 1. Generate AppImage.
 	```
 	wget https://github.com/linuxdeploy/linuxdeploy/releases/download/continuous/linuxdeploy-x86_64.AppImage
 	chmod +x linuxdeploy-x86_64.AppImage
-	linuxdeploy-x86_64.AppImage -e AppDir/usr/games/colobot --appdir AppDir --output appimage
+	./linuxdeploy-x86_64.AppImage -e AppDir/usr/games/colobot --appdir AppDir --output appimage
 	```
 1. Copy the AppImage to your shared folder so you can access it from host machine.
 	```
