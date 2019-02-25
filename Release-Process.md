@@ -59,6 +59,7 @@ Suggestion: we could use [Open Build Service](https://openbuildservice.org/) to 
 	1. When running VM, select Devices -> Mount CD with additional guest tools... When asked for download, download. This is very important to use the tools for your VirtualBox version, so don't bother installing them from the repos in Ubuntu like some websites suggest.
 	1. `sudo apt-get install build-essential linux-generic-headers`
 	1. `sudo /media/$USER/VBox_GAs_<VERSION>/VBoxLinuxAdditions.run`
+	1. `sudo adduser $USER vboxsf`
 	1. `sudo reboot`
 1. Update your installation.
 	```
