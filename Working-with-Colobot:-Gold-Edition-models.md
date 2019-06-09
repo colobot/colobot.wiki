@@ -54,6 +54,8 @@ Then you click OK. And voila, your .txt file is ready. Now you need to convert i
 ## B. Use Python exporter
 Another way is to use our export script in Python, which you run from Blender Text Editor. This method allows to direct export to binary .mod format. **This method should be easier to use.**
 
+**This script doesn't work with Blender 2.8**
+
 All you need to do is to paste this script into Blender Text Editor:
 ```Python
 import bpy
