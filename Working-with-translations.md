@@ -60,7 +60,7 @@ You need to download a repository from https://github.com/colobot/colobot/ or ht
 * prepare commits and push them to your fork repository
 * prepare pull request to our repository
 
-This way might seem to be more complicated than just download zip file and share it by any file hosting, but it helps us to work with the changes and merge them with main code. Also it sets your name in the history of project for infinity and beyond.
+This way might be more complicated than just downloading a zip file and share it by any file hosting, but it helps us to work with the changes and merge them with main code. Also it sets your name in the history of project for infinity and beyond.
 
 You also need Python 2.7+ to run the scripts, CMake to set everything up and gettext library.
 
@@ -104,7 +104,7 @@ Again we're looking for `po` directory. Now open a file with your language and c
 
 Now compile your changes and see how it works.
 
-If you're happy with your changes, then push the changes on your repository and create a pull request. We encourage to publish the changes this way, as it make it easier for us to work with changes. Also it sets your name in the history of project for infinity and beyond.
+If you're happy with your changes, then push the changes on your repository and create a pull request. 
 
 # Add new language
 New language requires from you to make new `po` files, fill them and add new language to list in the engine.
