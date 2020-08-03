@@ -15,8 +15,7 @@ Do the following:
 1. Install [Visual Studio](https://www.visualstudio.com/) with at least the following workloads:
 	1. Desktop development with C++ (for fundamental C++ tools)
 	1. Linux development with C++ (it provides the CMake support among other things)
-	1. Python development (unless you already have Python >=2.7 installed)
-	1. Game development with C++ // someone should check if it's actually needed for Colobot
+	1. If you don't have Python 2.7 installed, then also check a box for it under the "Python development" checklist. It's needed for generating translations.
 	![screenshot](https://i.imgur.com/cca9zMB.png)
 1. Follow the [vcpkg installation instructions](https://github.com/Microsoft/vcpkg) and in the root of the directory where you downloaded it, run this command:
 	
