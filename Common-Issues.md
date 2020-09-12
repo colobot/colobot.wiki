@@ -1,0 +1,21 @@
+## How to diagnose a crash?
+
+Information which might be useful in finding the root cause of a crash are in the list below. If you report the issue to us, we'll probably ask you to send this information to us anyway.
+
+1. The crash error message window.
+2. The logs which you can see by running the game from console/terminal or in a `log.txt` file inside the directory of the game or the saves directory.
+3. If the above doesn't contain any useful information, run the game through [`gdb`](https://www.gnu.org/software/gdb/)
+```
+$ gdb colobot
+(gdb) run
+...play the game until it crashes...
+(gdb) backtrace
+...
+```
+
+## The game crashes after splash screens on Linux and I have an Intel GPU
+
+Mesa drivers don't play well with old OpenGL versions. Try running the game with different OpenGL switches, e.g.
+```
+$ colobot -graphics gl33 -glprofile core -glversion 3.3
+```
