@@ -19,3 +19,8 @@ Mesa drivers don't play well with old OpenGL versions. Try running the game with
 ```
 $ colobot -graphics gl33 -glprofile core -glversion 3.3
 ```
+
+Available options:
+* graphics: `gl14`, `gl21`, or `gl33`. `gl14` is default. This option changes the graphical engine, some GPU drivers works better with different engine.
+* glprofile: `core`, `compatibility`, or `opengles`.
+* glversion: combination of 2 numbers separated by single period. This option override detected version of OpenGL version supported by driver.
