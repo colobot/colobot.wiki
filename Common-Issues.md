@@ -15,7 +15,9 @@ $ gdb colobot
 
 ## The game crashes after splash screens on Linux and I have an Intel GPU
 
-Mesa drivers don't play well with old OpenGL versions. Try running the game with different OpenGL switches, e.g.
+See [this comment](https://github.com/colobot/colobot/issues/1372#issuecomment-774754044) to know the most likely reason and for a list of possible solutions. In short: mesa drivers don't play well with old OpenGL versions.
+
+For reference, you can force/change OpenGL version with some command line switches, e.g.
 ```
 $ colobot -graphics gl33 -glprofile core -glversion 3.3
 ```
