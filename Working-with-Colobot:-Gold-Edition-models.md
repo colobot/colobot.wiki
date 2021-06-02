@@ -1,4 +1,9 @@
-# 1. Converting to usable format
+# 1. [Converting to usable format](#Converting-to-usable-format)
+
+## A. [Old way with .txt format](#Old-way)
+<details><summary>Click to expand</summary>
+<p>
+
 Colobot stores models with its own binary format .mod, which isn't currently supported by any third parts tools. In order to work with them you need to convert them to text format with `convert_model` tool, available to compile from engine sources (you need to add `-DTOOLS=1` to CMake parameters before build, for now there is no way to build this tool without game binary). Its usage info is posted here:
 ```
 Colobot model converter
@@ -23,15 +28,59 @@ For your convenience all original files are already converted and stored here ht
 
 If you have Python installed, then you can instead convert these models with this tool https://github.com/tomaszkax86/Colobot-Model-Converter to `Wavefront .obj`, `Collada .dae` and `Colobot .txt` format. This tool can convert from/to binary `Colobot .mod` format too, so you can work directly on files from the game. Keep in mind that export to `.obj` and `.dae` means losing some features like second UV maps (used for dirt textures) and material states (used for transparency, texture animations and other custom properties). Another thing is this tool can work with models without LOD levels, which aren't supported by Blender plugin.
 
-# 2. Importing .txt files into Blender
+</p>
+</details>
+
+## B. [New, universal way with .glTF format](#New-universal-way)
+<details><summary>Click to expand</summary>
+<p>
+
+[@tomaszkax86](https://github.com/tomaszkax86) created a [tool](https://github.com/tomaszkax86/ColobotModelConverter) to convert .mod and .txt files to .gltf files and vice versa. This format is supported by popular 3D editors such as Blender, Autodesk 3DS Max,  Autodesk Maya and more, also is able to support every needed information needed for Colobot: Gold Edition. This makes it a very good alternative to old .txt files with Blender custom script.
+
+You can download the converter from links below:
+
+Win32: https://www.dropbox.com/s/di7h3900rjumowu/Colobot%20Model%20Converter%20Windows%2032-bit.zip?dl=0
+
+Win64: https://www.dropbox.com/s/nffxyvhzaitcq54/Colobot%20Model%20Converter%20Windows%2064-bit.zip?dl=0
+
+Linux: https://www.dropbox.com/s/mzvvdl1eiliyzzj/Colobot%20Model%20Converter%20Linux%2064-bit.zip?dl=0
+
+
+Once you'll run the converter, you should click on File tab and select Config. There you need to provide path to Colobot data folder.
+Next step is to click on File->Load, move to models directory and select a file you want to work with. The file should be loaded and displayed in preview window. 
+To save it to .gltf format, you need to select File->Save, change name extension to .gltf and click Save. And that's it, you can now import that file in your favorite 3D editor.
+
+</p>
+</details>
+
+# 2. [Importing files into 3D editor](#Importing-files-into-editor)
+<details><summary>.txt files</summary>
+<p>
+
 Currently there is only Blender plug-in that supports .txt format, so if you want to edit models in any other software (like Maya or 3DS Max) you first need to import model into Blender, export it to another format, then import it in your target program. 
 
 Said plug-in is available to download here https://github.com/colobot/colobot/blob/master/tools/blender-scripts.py. All you need to do in order to install it is to open Blender -> File -> User Preferences -> Add-Ons -> Install Add-On from file -> Select downloaded plugin and press Install Add-On from file.
 
 After you install plug-in, only step left now is File -> Import -> Colobot (text format) -> select .txt file -> Import from Colobot. In the import window you can check if different LOD meshes should be imported as separate layers and select a directory with textures. If the button doesn't work, paste the path into window. The model (along with other lower detail variants) should appear in the scene. You can start your work, or export it further.
 
+</p>
+</details>
 
-# 3. Working with models
+<details><summary>.gltf files</summary>
+<p>
+
+This paragraph is about importing .gltf files in Blender, but since it's straightforward it shouldn't be much different than that in other editors.
+
+* Open Blender
+* Select File tab->Import-> glTF2.0
+* Select file you converted, leave default settings
+* Click Import glTF 2.0 button
+* Voila
+
+</p>
+</details>
+
+# 3. [Working with models](#Working-with-models)
 Current format supports dirt texture UV maps via second UV layer, which might be chosen in Properties -> Data -> UV Maps. If you want to have dirt/rust texture dependent on the planet, then you need to have 2 UV maps and 2 textures per material, each texture connected with a UV map. 
 First texture should be named as the file it's connected, without extension. Example name: `lemt`
 Second texture need a suffix with number of dirt texture in square brackets. If you want it to be dynamic (dependent of planet) you set it as `variable`. Example name: `Dirt [variable]`
@@ -39,10 +88,14 @@ Second texture need a suffix with number of dirt texture in square brackets. If 
 Engine is able to apply some custom properties by states. It's a number that's determined by binary operations. Available values are listed here: https://github.com/colobot/colobot/blob/master/src/graphics/engine/engine.h#L85-L135.
 You can combine these values with each other, so if you want for example have animated left track texture with transparency, you set state 513 (2^9 + 1). Setting state for material is made by adding suffix `[number]` in square brackets to material name. In this case you want to name the tracks material `track [513]`.
 
-# 4. Exporting models from Blender
+# 4. [Exporting models from Blender](#Exporting-models-from-Blender)
+
+<details> <summary> Export to .mod/.txt </summary>
+<p>
+
 There are 2 ways to export models from Blender to file.
 
-## A. Use official Blender plug-in
+## A. [Use official Blender plug-in](#Use-official-Blender-plug-in)
 One way to do it is export models to .txt file with installed plug-in and then converting them to .mod files with `convert_model` tool.
 First you go in Blender File -> Export -> Colobot (text format). Then you select location and name of exported file. Click Export to Colobot. In another window there are 4 fields:
 * Mode: Overwrite/Append - determines if you want to override existing file, or add another mesh to existing file.
@@ -51,12 +104,16 @@ First you go in Blender File -> Export -> Colobot (text format). Then you select
 * Default state: number - determines which state should be applied to faces without specified state.
 Then you click OK. And voila, your .txt file is ready. Now you need to convert it to binary .mod file with `convert_model` tool.
 
-## B. Use Python exporter
+## B. [Use Python exporter](#Use-Python-exporter)
 Another way is to use our export script in Python, which you run from Blender Text Editor. This method allows to direct export to binary .mod format. **This method should be easier to use.**
 
 **This script doesn't work with Blender 2.8**
 
 All you need to do is to paste this script into Blender Text Editor:
+
+<details><summary>Show script</summary>
+<p>
+
 ```Python
 import bpy
 import array
@@ -475,4 +532,28 @@ def import_scene(directory, format):
 #or
 #export_scene('/path/to/directory', formats['new_txt'])
 ```
+
+</p>
+</details>
+
 Then uncomment the lines you need, edit paths and mesh names according to your needs and press Run Script button. Model is already exported, in case of exporting to binary (`old`) format it's already ready to be used in game.
+
+</p>
+</details>
+
+<details><summary>Export to .gltf</summary>
+
+<p>
+
+(Again, this is how to do it in Blender, different programs should have follow similar steps)
+
+* Select File->Export->glTF 2.0
+* Name the file as you wish
+* On the right panel switch Format to **glTF Separate**
+* Select Export glTF 2.0
+* Done
+
+To import exported .gltf file into game you need to convert it back to .mod file with steps described [here](https://github.com/colobot/colobot/wiki/Working-with-Colobot%3A-Gold-Edition-models#b-new-universal-way), you just need to switch input and output formats. Move the .mod file into game directory and you're good to go.
+
+</p>
+</details>
