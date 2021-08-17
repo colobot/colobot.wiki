@@ -50,7 +50,7 @@ Suggestion: we could use [Open Build Service](https://openbuildservice.org/) to 
 
 ## Building AppImage
 
-1. Use **oldest** still supported Ubuntu LTS. Since it's not likely you have it, you'll probably use a virtual machine and the next steps assume that it is the case. Prepare bidirectional clipboard (for convenience) and a shared folder or other way to copy file from guest to host.
+1. Use the **oldest** still supported Ubuntu LTS. Since it's not likely you have it, you'll probably use a virtual machine and the next steps assume that it is the case. Prepare bidirectional clipboard (for convenience) and a shared folder or other way to copy file from guest to host.
 
 	@MrSimbax: I used Oracle VirtualBox and had some problems to get the shared folders and clipboard to work.
 	1. First, do the updates in the step below and reboot.
@@ -76,24 +76,28 @@ Suggestion: we could use [Open Build Service](https://openbuildservice.org/) to 
 1. Apply patches if needed. If you're merging branches based on `dev` branch then you need to `git revert` the post-release commit.
 1. Install dependencies. Make sure to also install dependencies for creating the desktop file. CMake should give you a warning if you miss anything.
 	```
-	sudo apt-get install build-essential cmake libsdl2-dev libsdl2-image-dev libsdl2-ttf-dev libsndfile1-dev libvorbis-dev libogg-dev libpng12-dev libglew-dev libopenal-dev libboost-dev libboost-system-dev libboost-filesystem-dev libboost-regex-dev libphysfs-dev gettext git po4a vorbis-tools librsvg2-bin xmlstarlet
+	sudo apt-get install build-essential cmake libsdl2-dev libsdl2-image-dev libsdl2-ttf-dev libsndfile1-dev libvorbis-dev libogg-dev libpng-dev libglew-dev libopenal-dev libboost-dev libboost-system-dev libboost-filesystem-dev libboost-regex-dev libphysfs-dev gettext git po4a vorbis-tools librsvg2-bin xmlstarlet python
 	```
 1. Build Colobot.
 	```
 	mkdir build
 	cd build
-	cmake -DCMAKE_INSTALL_PREFIX=./AppDir/usr -DCMAKE_BUILD_TYPE=Release -DOFFICIAL_COLOBOT_BUILD=1 -DDESKTOP=1 ..
-	make install -j8
+	cmake -DCMAKE_INSTALL_PREFIX=./AppDir/usr -DUSE_RELATIVE_PATHS=1 -DCMAKE_BUILD_TYPE=Release -DOFFICIAL_COLOBOT_BUILD=1 -DDESKTOP=1 ..
+	make install -j`nproc`
+	```
+1. To reduce the size of AppImage and not duplicate binaries inside, move the game binary from to appropriate place inside `AppDir`.
+	```
+	mv AppDir/usr/games/colobot AppDir/usr/bin/ && rmdir AppDir/usr/games/
 	```
 1. Generate AppImage.
 	```
 	wget https://github.com/linuxdeploy/linuxdeploy/releases/download/continuous/linuxdeploy-x86_64.AppImage
 	chmod +x linuxdeploy-x86_64.AppImage
-	./linuxdeploy-x86_64.AppImage -e AppDir/usr/games/colobot --appdir AppDir --output appimage
+	VERSION=MAJOR.MINOR.PATCH ./linuxdeploy-x86_64.AppImage -e AppDir/usr/bin/colobot --appdir AppDir --output appimage
 	```
 1. Copy the AppImage to your shared folder so you can access it from host machine.
 	```
-	cp Colobot-x86_64.AppImage <PATH_TO_YOUR_SHARED_FOLDER>/Colobot-<RELEASE_VERSION>-x86_64.AppImage
+	cp Colobot-VERSION-x86_64.AppImage <PATH_TO_YOUR_SHARED_FOLDER>/
 	```
 
 ## Building on Windows
