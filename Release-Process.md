@@ -87,13 +87,13 @@ Suggestion: we could use [Open Build Service](https://openbuildservice.org/) to 
 	```
 1. To reduce the size of AppImage and not duplicate binaries inside, move the game binary from to appropriate place inside `AppDir`.
 	```
-	mv AppDir/usr/games/colobot AppDir/usr/bin/ && rmdir AppDir/usr/games/
+	mkdir -p AppDir/usr/bin/ && mv AppDir/usr/games/colobot AppDir/usr/bin/ && rmdir AppDir/usr/games/
 	```
 1. Generate AppImage.
 	```
 	wget https://github.com/linuxdeploy/linuxdeploy/releases/download/continuous/linuxdeploy-x86_64.AppImage
 	chmod +x linuxdeploy-x86_64.AppImage
-	VERSION=MAJOR.MINOR.PATCH ./linuxdeploy-x86_64.AppImage -e AppDir/usr/bin/colobot --appdir AppDir --output appimage
+	VERSION=MAJOR.MINOR.PATCH-alpha ./linuxdeploy-x86_64.AppImage -e AppDir/usr/bin/colobot --appdir AppDir --output appimage
 	```
 1. Copy the AppImage to your shared folder so you can access it from host machine.
 	```
