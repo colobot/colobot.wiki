@@ -7,13 +7,18 @@ All you need to do is:
 1. Create file named `fonts.ini`
 2. Fill the file according to the given scheme:
 
-```FontCommon = yourfont.ttf
+```
+FontCommon = yourfont.ttf
 FontCommonBold = yourfontbold.ttf
-FontCommonItalic = yourfontItalic.ttf
+FontCommonItalic = yourfontitalic.ttf
 FontStudio = yourstudiofont.ttf
 FontStudioBold = yourstudiofontbold.ttf
+FontStudioItalic = yourstudiofontitalic.ttf
 FontSatCom = yoursatcomfont.ttf
+FontSatComBold = yoursatcomfontbold.ttf
+FontSatComItalic = yoursatcomfontitalic.ttf
 ```
+
 Now all you need is to provide these files alongside with `fonts.ini` file, engine cannot read system fonts storage (yet). Load them inside `/data/fonts/` directory, or (more recommended) inside modification directory `/mods/modname/fonts/`.
 
 And voila:
